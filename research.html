@@ -118,6 +118,15 @@
   .mfg-cv{width:100%;max-width:760px;margin:0 auto;aspect-ratio:3/2;display:block;border-radius:6px;touch-action:none;cursor:default;}
   .mfg-time{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted);margin-top:8px;}
   .mfg-time input{flex:1;accent-color:#c0703a;}
+  .tn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 6px;}
+  .tn-col{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .tn-col h4{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+  .tn-th{border-top:3px solid #1f4e79;} .tn-th h4{color:#1f4e79;}
+  .tn-nu{border-top:3px solid #c0703a;} .tn-nu h4{color:#c0703a;}
+  .tn ul{list-style:none;margin:0;padding:0;}
+  .tn li{font-size:.86rem;color:#2c3340;padding:4px 0;border-bottom:1px dotted var(--line);}
+  .tn li:last-child{border-bottom:none;}
+  @media (max-width:640px){.tn{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -136,9 +145,10 @@
 
 <header class="head">
   <div class="wrap">
-    <div class="eyebrow">Research</div>
+    <div class="eyebrow">Research · theory and numerics</div>
     <h1>Generalized optimal transport</h1>
     <div class="full">Optimal transport starts from a very concrete question, first asked by Monge in 1781: given a pile of sand and a hole of the same volume, what is the cheapest way to move the sand into the hole? In modern language: given two probability distributions and a cost for moving a unit of mass from one point to another, find the transport plan of minimal total cost. This simple question connects geometry, PDEs, probability, physics and economics. My work is about generalisations of this problem, and about how to compute their solutions.</div>
+    <div class="full" style="margin-top:10px">I work on both sides of these problems. On the <strong>theoretical</strong> side I prove existence, structure and stability results, Γ-convergence and quantitative convergence rates. On the <strong>numerical</strong> side I design and analyse algorithms (Sinkhorn-type methods for regularised and multi-marginal transport, ODE-based solvers, particle and reduced-order methods) and write the code. The two go hand in hand. For example, the Sinkhorn algorithm solves a slightly blurred version of the problem. Understanding how far this blurred solution lies from the exact one led to my results on convergence rates and first-order expansions: they tell users how much blurring they can safely allow, and they identify the leading error term, so that it can be corrected rather than just bounded.</div>
   </div>
 </header>
 
@@ -164,7 +174,10 @@
         </div>
         <figcaption>Support of the entropic transport plan for the Coulomb cost as the blur <i>ε</i> decreases. As <i>ε</i> goes to zero, the blurred plan concentrates on thin curves: the solution of the original problem.</figcaption>
       </figure>
-    <div class="refs">Key papers: <a href="https://doi.org/10.4153/S0008414X24000257" target="_blank" rel="noopener">CJM 2025</a> · <a href="https://inria.hal.science/hal-05774627" target="_blank" rel="noopener">Γ-expansion, 2026</a> · <a href="https://arxiv.org/abs/2507.07917" target="_blank" rel="noopener">Unbalanced OT, 2025</a> · <a href="https://doi.org/10.1016/j.matpur.2020.05.004" target="_blank" rel="noopener">JMPA 2020</a> · <a href="https://arxiv.org/abs/2606.19516" target="_blank" rel="noopener">Weak OT, 2026</a></div>
+    <div class="tn">
+      <div class="tn-col tn-th"><h4>Theory</h4><ul><li>convergence rates of entropic multi-marginal costs — <a href="https://doi.org/10.4153/S0008414X24000257" target="_blank" rel="noopener">CJM 2025</a></li><li>first-order Γ-expansion and selection of optimal plans — <a href="https://inria.hal.science/hal-05774627" target="_blank" rel="noopener">2026</a></li><li>rates for regularised unbalanced transport — <a href="https://arxiv.org/abs/2507.07917" target="_blank" rel="noopener">2025</a></li><li>transport between spaces of different dimensions — <a href="https://doi.org/10.1016/j.matpur.2020.05.004" target="_blank" rel="noopener">JMPA 2020</a></li><li>monotonicity in classical and weak transport — <a href="https://arxiv.org/abs/2606.19516" target="_blank" rel="noopener">2026</a></li></ul></div>
+      <div class="tn-col tn-nu"><h4>Numerics</h4><ul><li>iterative Bregman projections: Sinkhorn for regularised and multi-marginal transport — <a href="https://doi.org/10.1137/141000439" target="_blank" rel="noopener">SISC 2015</a> (Frontiers of Science Award 2024)</li><li>multi-marginal Sinkhorn for generalised incompressible flows — <a href="https://doi.org/10.1007/s00211-018-0995-x" target="_blank" rel="noopener">Numer. Math. 2019</a></li><li>an ODE that follows the entropic solution as ε varies, and the solver built on it — <a href="https://doi.org/10.1007/s00211-025-01499-y" target="_blank" rel="noopener">Numer. Math. 2025</a></li></ul></div>
+    </div>
   </section>
 
   <section>
@@ -184,7 +197,10 @@
         </div>
         <figcaption><strong>Try it:</strong> drag the large electron along the line (or use the arrow keys). The density is cut into N parts of equal mass and the other electrons sit at the same “relative position” in the other parts, as far away as the density allows. On the right, their positions as a function of the first one: the curves are the <em>co-motion functions</em>, the support of the optimal multi-marginal transport plan.</figcaption>
       </figure>
-    <div class="refs">Key papers: <a href="https://doi.org/10.1007/s00205-024-02080-x" target="_blank" rel="noopener">ARMA 2025</a> · <a href="https://doi.org/10.1021/acs.jpca.4c06345" target="_blank" rel="noopener">J. Phys. Chem. A 2024</a> · <a href="https://doi.org/10.1137/24M167634X" target="_blank" rel="noopener">SIMA 2026</a> · <a href="https://doi.org/10.1007/s11005-023-01729-0" target="_blank" rel="noopener">Lett. Math. Phys. 2023</a> · <a href="https://arxiv.org/abs/2611.24688" target="_blank" rel="noopener">Moment approximations, 2026</a></div>
+    <div class="tn">
+      <div class="tn-col tn-th"><h4>Theory</h4><ul><li>grand-canonical optimal transport — <a href="https://doi.org/10.1007/s00205-024-02080-x" target="_blank" rel="noopener">ARMA 2025</a></li><li>the ground-state energy is not always convex in the number of electrons — <a href="https://doi.org/10.1021/acs.jpca.4c06345" target="_blank" rel="noopener">J. Phys. Chem. A 2024</a></li><li>sparse approximation of the Lieb functional under moment constraints — <a href="https://doi.org/10.1137/24M167634X" target="_blank" rel="noopener">SIMA 2026</a></li><li>moment approximations and semiclassical limit — <a href="https://arxiv.org/abs/2611.24688" target="_blank" rel="noopener">2026</a></li><li>diagonal estimates for Levy–Lieb minimisers — <a href="https://doi.org/10.1007/s11005-023-01729-0" target="_blank" rel="noopener">Lett. Math. Phys. 2023</a></li></ul></div>
+      <div class="tn-col tn-nu"><h4>Numerics</h4><ul><li>entropic numerical method for multi-marginal transport with Coulomb cost — <a href="https://doi.org/10.1007/978-3-319-41589-5_17" target="_blank" rel="noopener">Springer 2016</a></li><li>numerical study of the strictly correlated electrons functional for spherical densities — <a href="https://arxiv.org/abs/1702.05022" target="_blank" rel="noopener">Phys. Rev. A 2017</a></li><li>column generation for the quantum (Lieb) transport problem — project <a href="piquanto.html">PiQuantO</a></li></ul></div>
+    </div>
   </section>
 
   <section>
@@ -230,11 +246,14 @@
         </div>
         <figcaption>A mean field planning problem with obstacles: the density of a crowd evolves from an initial to a final configuration while avoiding the obstacles.</figcaption>
       </figure>
-    <div class="refs">Key papers: <a href="https://arxiv.org/abs/2611.27695" target="_blank" rel="noopener">Small noise limit, 2026</a> · <a href="https://doi.org/10.1142/S0218202519500283" target="_blank" rel="noopener">M3AS 2019</a> · <a href="https://doi.org/10.1007/s00030-026-01256-6" target="_blank" rel="noopener">NoDEA 2026</a> · <a href="https://cvgmt.sns.it/media/doc/paper/7691/BB_PDEapproach.pdf" target="_blank" rel="noopener">Schrödinger problem, 2026</a> · <a href="https://inria.hal.science/hal-04895784" target="_blank" rel="noopener">Sticky diffusions, 2025</a> · <a href="https://doi.org/10.1007/s10957-024-02438-x" target="_blank" rel="noopener">JOTA 2024</a></div>
+    <div class="tn">
+      <div class="tn-col tn-th"><h4>Theory</h4><ul><li>small-noise Γ-limit of entropic mean field games — <a href="https://arxiv.org/abs/2611.27695" target="_blank" rel="noopener">2026</a></li><li>variational formulation of multi-population games with non-local interactions — <a href="https://doi.org/10.1007/s00030-026-01256-6" target="_blank" rel="noopener">NoDEA 2026</a></li><li>a PDE approach to the dynamical formulation of the Schrödinger problem — <a href="https://cvgmt.sns.it/media/doc/paper/7691/BB_PDEapproach.pdf" target="_blank" rel="noopener">2026</a></li><li>large deviations for sticky-reflecting diffusions — <a href="https://inria.hal.science/hal-04895784" target="_blank" rel="noopener">2025</a></li></ul></div>
+      <div class="tn-col tn-nu"><h4>Numerics</h4><ul><li>entropy minimisation and generalised Sinkhorn for second-order mean field games — <a href="https://doi.org/10.1142/S0218202519500283" target="_blank" rel="noopener">M3AS 2019</a></li><li>computation of Cournot–Nash equilibria by entropic regularisation — <a href="https://doi.org/10.1007/s10013-017-0255-x" target="_blank" rel="noopener">Vietnam J. Math. 2018</a></li><li>robust risk management via multi-marginal transport — <a href="https://doi.org/10.1007/s10957-024-02438-x" target="_blank" rel="noopener">JOTA 2024</a></li><li>the interactive figures above are computed live in your browser with these entropic methods</li></ul></div>
+    </div>
   </section>
 
   <section>
-    <h2>Computing the solutions</h2>
+    <h2>Algorithms for high-dimensional transport</h2>
     <p>Multi-marginal problems suffer from the <strong>curse of dimensionality</strong>. Discretise each marginal with 100 points: two marginals give a 100×100 transport plan, but ten marginals give 100<sup>10</sup> = 10<sup>20</sup> unknowns, far more than any computer can store.</p><p>My numerical work is about getting around this: <strong>Sinkhorn-type algorithms</strong>, which work with N potentials instead of the full plan; <strong>ODEs</strong> that follow the solution as the blur parameter changes; <strong>particle methods</strong>, which describe the solution by a moving cloud of points; <strong>reduced-order models</strong>, which solve a whole family of related problems at once; and <strong>column generation</strong> (project PiQuantO), which builds a sparse solution one configuration at a time.</p>
       <figure class="strip">
         <div class="frames">
