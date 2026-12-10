@@ -1,0 +1,545 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Luca Nenna -- Curriculum vitae (English)
+%% Layout derived from T. Pavlic's "Simple LaTeX CV Template"
+%% (section titles in the left margin), restyled December 2026.
+%% Compile with pdflatex (twice, for the "page X of Y" footer).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}                 % Palatino text
+\usepackage[scaled=0.92]{helvet}      % sans serif for headings
+\usepackage{microtype}
+\usepackage{calc}
+\usepackage{eurosym}
+\usepackage{xcolor}
+\usepackage[shortlabels]{enumitem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Colours %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\definecolor{accent}{RGB}{31,78,121}    % same blue as the website
+\definecolor{muted}{RGB}{91,101,115}
+\definecolor{hair}{RGB}{205,211,219}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Layout %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\reversemarginpar
+\usepackage[paper=a4paper,
+            marginparwidth=29mm,      % width of the section titles
+            marginparsep=4mm,         % space between titles and text
+            margin=19mm,
+            top=17mm,bottom=20mm,
+            includemp]{geometry}
+\setlength{\parindent}{0in}
+\emergencystretch=3em
+\newlength{\fullwidth}
+\setlength{\fullwidth}{\textwidth+\marginparwidth+\marginparsep}
+
+\usepackage{fancyhdr,lastpage}
+\pagestyle{fancy}
+\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfootoffset[L]{\marginparsep+\marginparwidth}
+\cfoot{\footnotesize\sffamily\color{muted}%
+       Luca Nenna \,\textperiodcentered\, Curriculum vitae
+       \,\textperiodcentered\, \thepage\ of \pageref*{LastPage}}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks,breaklinks,
+            linkcolor=accent,urlcolor=accent,
+            anchorcolor=accent,citecolor=accent,
+            pdfauthor={Luca Nenna},pdftitle={Luca Nenna -- Curriculum vitae}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Helper commands %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Section heading: hairline across the page, title in the left margin
+\renewcommand{\section}[1]{\pagebreak[3]%
+    \par\vspace{0.9\baselineskip}%
+    \noindent\hspace*{-\marginparwidth}\hspace*{-\marginparsep}%
+    \textcolor{hair}{\rule{\fullwidth}{0.5pt}}\par
+    \vspace{0.45\baselineskip}%
+    \hyphenpenalty=10000%
+    \phantomsection\addcontentsline{toc}{section}{#1}%
+    \noindent\llap{\smash{\parbox[t]{\marginparwidth}{\raggedright
+        \sffamily\bfseries\small\color{accent}#1}}\hspace{\marginparsep}}%
+    \vspace{-\baselineskip}\par}
+
+% Sub-heading inside a section
+\newcommand{\subhead}[1]{\par\vspace{0.55\baselineskip}%
+    {\sffamily\bfseries\small\color{accent}#1}\par\vspace{0.25\baselineskip}}
+
+% Lists
+\newenvironment{outerlist}[1][\enskip\textbullet]%
+        {\begin{itemize}[#1,leftmargin=*]}{\end{itemize}%
+         \vspace{-.6\baselineskip}}
+\newenvironment{innerlist}[1][\textcolor{accent}{\rule[.25ex]{2.6pt}{2.6pt}}]%
+        {\begin{itemize}[#1,leftmargin=1.3em,labelsep=0.55em,parsep=0pt,itemsep=1pt,topsep=1pt,partopsep=0pt]}
+        {\end{itemize}}
+% Entries keyed by a year (or a period) printed in the accent colour
+\newenvironment{yearlist}[1][2.6em]%
+        {\begin{description}[leftmargin=#1,labelwidth=#1,labelsep=0pt,
+             font=\normalfont\sffamily\bfseries\small\color{accent},
+             parsep=0pt,itemsep=2.5pt,topsep=1pt,partopsep=0pt]}
+        {\end{description}}
+% Numbered publication lists (numbering runs across the sub-headings)
+\newlist{publist}{enumerate}{1}
+\setlist[publist]{label=\textcolor{accent}{\sffamily\small\arabic*.},
+        leftmargin=1.9em,labelsep=0.5em,parsep=0pt,itemsep=3pt,topsep=1pt}
+
+\newcommand{\me}{\textbf{L.~Nenna}}
+\newcommand{\sep}{\hspace{.45em}\textcolor{hair}{\textbullet}\hspace{.45em}}
+\newcommand{\lnk}[2]{\,{\footnotesize\sffamily[\href{#1}{#2}]}}
+\newcommand{\doi}[1]{\lnk{https://doi.org/\detokenize{#1}}{doi}}
+\newcommand{\arxiv}[1]{\lnk{https://arxiv.org/abs/#1}{arXiv}}
+\newcommand{\hal}[1]{\lnk{https://inria.hal.science/#1}{HAL}}
+\newcommand{\email}[1]{\href{mailto:#1}{#1}}
+\providecommand\Matlab{\textsc{Matlab}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Begin CV document %%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+% ---------- Header ----------
+\noindent\hspace*{-\marginparwidth}\hspace*{-\marginparsep}%
+\begin{minipage}[t]{\fullwidth}
+  {\sffamily\bfseries\fontsize{22}{26}\selectfont\color{accent}%
+     \href{https://lucanenna.github.io}{Luca Nenna}}\\[3pt]
+  {\sffamily\large Maître de conférences (HDR) in Applied Mathematics}\\[2pt]
+  {\sffamily\small\color{muted}Université Paris-Saclay \sep Inria ParMa
+     \sep Junior member of the Institut Universitaire de France}\\[-2pt]
+  \textcolor{accent}{\rule{\linewidth}{1.2pt}}\\[3pt]
+  {\small
+   Laboratoire de Mathématiques d'Orsay, Bâtiment 307, Faculté des Sciences
+   d'Orsay, Université Paris-Saclay, F-91405 Orsay Cedex, France\\[1pt]
+   \email{luca.nenna@universite-paris-saclay.fr} \sep
+   \href{https://lucanenna.github.io}{lucanenna.github.io} \sep
+   Born on 18 September 1988 in Brescia \sep Italian and French citizen}
+\end{minipage}
+\vspace{-0.3\baselineskip}
+
+\section{Research interests}
+Optimal transport (multi-marginal, entropic, unbalanced, quantum), calculus of
+variations, numerical analysis and scientific computing, mathematical physics
+(density functional theory), mean field games, mathematical economics.
+
+\section{Positions}
+\begin{yearlist}[7.6em]
+ \item[2018\,--\,present] \textbf{Maître de conférences},
+   Université Paris-Saclay, Laboratoire de Mathématiques d'Orsay (LMO).
+   HDR since March 2024.
+   \begin{innerlist}
+    \item October 2025\,--\,September 2030: Junior member of the Institut
+          Universitaire de France (IUF).
+    \item Since June 2024: co-P.I., with T.~Gallouët, of the joint team KarMa
+          between ParMa and the Kantorovich Initiative (PIMS).
+    \item Since January 2024: member of the Inria-Saclay and LMO team ParMa.
+    \item January\,--\,June 2024 and January\,--\,June 2023: on leave
+          (\emph{délégation}) at Inria Paris,
+          \href{https://team.inria.fr/matherials/}{Matherials team}.
+   \end{innerlist}
+ \item[2017\,--\,2018] \textbf{Post-doc (CNRS)}, PSL, Université Paris-Dauphine,
+   under the supervision of Mathieu Lewin.
+ \item[2016\,--\,2017] \textbf{ATER}, PSL,
+   \href{http://www.dauphine.fr/}{Université Paris-Dauphine}.
+\end{yearlist}
+
+\section{Education}
+\begin{yearlist}[7.6em]
+ \item[March 2024] \textbf{Habilitation à diriger des recherches (HDR)},
+   Mathematics, \href{https://www.universite-paris-saclay.fr}{Université Paris-Saclay}
+   (defended on 6 March 2024).
+   \begin{innerlist}
+    \item Thesis: \emph{On some generalisations of the optimal transport problem.}
+    \item Referees: Y.~Brenier (CNRS and Université Paris-Saclay), G.~Peyré
+          (CNRS and ENS Paris), Y.-H.~Kim (UBC).
+    \item Committee: Y.~Brenier, G.~Peyré, Y.-H.~Kim, J.~Delon, J.-M.~Mirebeau,
+          S.~Rota-Nodari.
+   \end{innerlist}
+ \item[Dec.\ 2016] \textbf{Ph.D.\ in Applied Mathematics},
+   \href{http://www.dauphine.fr/}{Université Paris-Dauphine} and
+   \href{http://www.inria.fr/}{Inria} (defended on 5 December 2016).
+   \begin{innerlist}
+    \item Thesis: \emph{Numerical methods for multi-marginal optimal transportation.}
+    \item Advisors:
+          \href{https://who.rocq.inria.fr/Jean-David.Benamou/}{Jean-David Benamou}
+          and \href{https://www.ceremade.dauphine.fr/~carlier/}{Guillaume Carlier}.
+    \item Referees: A.~Galichon (NYU), D.~Slep\v{c}ev (CMU).
+    \item Committee: J.-D.~Benamou, G.~Carlier, Y.~Brenier, M.~Lewin,
+          C.~Léonard, V.~Ehrlacher, D.~Slep\v{c}ev.
+   \end{innerlist}
+ \item[April 2013] \textbf{M.Sc.\ in Mathematical Engineering} (110/110),
+   \href{http://www.polimi.it}{Politecnico di Milano}.
+   \begin{innerlist}
+    \item Thesis:
+          \href{https://www.politesi.polimi.it/handle/10589/78121}{\emph{Finite
+          element discretization for large eddy simulation of turbulent flows}}.
+          Advisor: Lorenzo Valdettaro.
+   \end{innerlist}
+ \item[Sept.\ 2010] \textbf{B.Sc.\ in Mathematical Engineering},
+   Politecnico di Milano.
+   \begin{innerlist}
+    \item Reading course: \emph{Tornadogenesis}. Advisor: Paolo Biscari.
+   \end{innerlist}
+\end{yearlist}
+
+\section{Awards and distinctions}
+\begin{yearlist}[7.6em]
+ \item[2025\,--\,2030] Junior member of the Institut Universitaire de France (IUF).
+ \item[2024] Frontiers of Science Award, International Congress of Basic Science
+   (ICBS), for the paper \emph{Iterative Bregman projections for regularized
+   transportation problems}.
+ \item[2024\,--\,2027] RIPEC C3 (individual research bonus).
+ \item[2020\,--\,2024] PEDR (research and doctoral supervision bonus).
+ \item[2017] Young Researcher Prize, Fondation Paris-Dauphine and Accuracy.
+\end{yearlist}
+
+\section{Grants}
+\begin{yearlist}[7.6em]
+ \item[2026\,--\,2030] \textbf{PiQuantO} -- Problems in Quantum Optimal
+   Transport, Inria PiQ (Programme Inria Quadrant, France 2030).
+   Principal Investigator. 475\,k\euro.
+ \item[2023\,--\,2027] \textbf{ANR JCJC GOTA} -- Generalized Optimal Transport
+   and Applications (ANR-23-CE46-0001). Principal Investigator. 253\,k\euro.
+ \item[2024\,--\,present] \textbf{KarMa}, joint team between ParMa and the
+   Kantorovich Initiative (PIMS). Co-P.I.\ with T.~Gallouët.
+ \item[2022\,--\,2026] PGMO grants: 2022--23 (6\,k\euro), 2023--24 (7\,k\euro),
+   2024--25 (7\,k\euro), 2025--26 (4\,k\euro).
+ \item[2022\,--\,2024] H-code Paris-Saclay: 2022--23 (7.72\,k\euro),
+   2023--24 (12\,k\euro).
+ \item[2021\,--\,2022] PEPS CNRS: 2021 (5\,k\euro), 2022 (5.5\,k\euro).
+\end{yearlist}
+
+\section{Publications}
+\vspace{-0.35\baselineskip}
+\subhead{Journal articles}
+\begin{publist}
+\item J.-B.~Casteras, L.~Monsaingeon, \me. \emph{Large deviations for
+  sticky-reflecting Brownian motion with boundary diffusion.} Annales de
+  l'Institut Henri Poincaré, Probabilités et Statistiques, to appear.%
+  \hal{hal-04895784}
+\item E.~Bonnet-Weill, V.~Ehrlacher, \me. \emph{A reduced-order model for
+  parametrized optimal transport problems.} SIAM Journal on Imaging Sciences,
+  to appear.\hal{hal-05587825}
+\item V.~Ehrlacher, \me. \emph{A sparse approximation of the Lieb functional
+  with moment constraints.} SIAM Journal on Mathematical Analysis,
+  2026.\doi{10.1137/24M167634X}
+\item L.~De~Pascale, \me. \emph{A variational formulation of a multi-population
+  mean field games with non-local interactions.} Nonlinear Differential
+  Equations and Applications NoDEA, 2026.\doi{10.1007/s00030-026-01256-6}
+\item J.~Z.~G.~Hiew, \me, B.~Pass. \emph{An ordinary differential equation for
+  entropic optimal transport and its linearly constrained variants.}
+  Numerische Mathematik, 2025.\doi{10.1007/s00211-025-01499-y}
+\item \me, P.~Pegon. \emph{Convergence rate of entropy-regularized
+  multi-marginal optimal transport costs.} Canadian Journal of Mathematics,
+  2025.\doi{10.4153/S0008414X24000257}
+\item S.~Di~Marino, M.~Lewin, \me. \emph{Grand-canonical optimal transport.}
+  Archive for Rational Mechanics and Analysis 249(1), 12,
+  2025.\doi{10.1007/s00205-024-02080-x}
+\item \me, B.~Pass. \emph{An ODE characterisation of multi-marginal optimal
+  transport for pairwise costs.} IMA Journal of Numerical Analysis,
+  2025.\doi{10.1093/imanum/draf067}
+\item H.~Ennaji, Q.~Mérigot, \me, B.~Pass. \emph{Robust risk management via
+  multi-marginal optimal transport.} Journal of Optimization Theory and
+  Applications, 2024.\doi{10.1007/s10957-024-02438-x}
+\item S.~Di~Marino, M.~Lewin, \me. \emph{The ground state energy is not always
+  convex in the number of electrons.} The Journal of Physical Chemistry A
+  128(49), 10697--10706, 2024.\doi{10.1021/acs.jpca.4c06345}
+\item \me, B.~Pass. \emph{Transport type metrics on the space of probability
+  measures involving singular base measures.} Applied Mathematics \&
+  Optimization, 2023.\doi{10.1007/s00245-022-09937-1}
+\item S.~Di~Marino, A.~Gerolin, \me. \emph{Universal diagonal estimates for
+  minimizers of the Levy--Lieb functional.} Letters in Mathematical Physics,
+  2023.\doi{10.1007/s11005-023-01729-0}
+\item \me, B.~Pass. \emph{Variational problems involving unequal dimensional
+  optimal transport.} Journal de Mathématiques Pures et Appliquées,
+  2020.\doi{10.1016/j.matpur.2020.05.004}
+\item J.-D.~Benamou, G.~Carlier, S.~Di~Marino, \me. \emph{An entropy
+  minimization approach to second-order variational mean-field games.}
+  Mathematical Models and Methods in Applied Sciences 29(08), 1553--1583,
+  2019.\doi{10.1142/S0218202519500283}
+\item J.-D.~Benamou, G.~Carlier, \me. \emph{Generalized incompressible flows,
+  multi-marginal transport and Sinkhorn algorithm.} Numerische Mathematik
+  142(1), 33--54, 2019.\doi{10.1007/s00211-018-0995-x}
+\item A.~Blanchet, G.~Carlier, \me. \emph{Computation of Cournot--Nash
+  equilibria by entropic regularization.} Vietnam Journal of Mathematics
+  46, 2018.\doi{10.1007/s10013-017-0255-x}
+\item M.~Seidl, S.~Di~Marino, A.~Gerolin, \me, K.~J.~H.~Giesbertz,
+  P.~Gori-Giorgi. \emph{The strictly-correlated electron functional for
+  spherically symmetric systems revisited.} Physical Review A,
+  2017.\arxiv{1702.05022}
+\item J.-D.~Benamou, G.~Carlier, M.~Cuturi, \me, G.~Peyré. \emph{Iterative
+  Bregman projections for regularized transportation problems.} SIAM Journal
+  on Scientific Computing 37(2), A1111--A1138, 2015.
+  \textcolor{accent}{\small\sffamily Frontiers of Science Award
+  2024.}\doi{10.1137/141000439}
+\end{publist}
+
+\subhead{Book chapters and proceedings}
+\begin{publist}[resume]
+\item J.-D.~Benamou, G.~Carlier, M.~Cuturi, \me, G.~Peyré. \emph{A numerical
+  method for regularized transportation problems.} Frontiers of Science Award
+  summary paper, Proceedings, 2024.
+\item \me, B.~Pass. \emph{A note on Cournot--Nash equilibria and optimal
+  transport between unequal dimensions.} In: Optimal Transport Statistics for
+  Economics and Related Topics, Studies in Systems, Decision and Control 483,
+  Springer, 2023.\doi{10.1007/978-3-031-35763-3_6}
+\item S.~Di~Marino, A.~Gerolin, \me. \emph{Optimal transportation theory with
+  repulsive costs.} In: Topological Optimization and Optimal Transport,
+  pp.~204--256, De Gruyter, 2017.\doi{10.1515/9783110430417-010}
+\item J.-D.~Benamou, G.~Carlier, \me. \emph{A numerical method to solve
+  multi-marginal optimal transport problems with Coulomb cost.} In: Splitting
+  Methods in Communication, Imaging, Science, and Engineering (R.~Glowinski,
+  S.~Osher, W.~Yin, eds.), Springer, 2016.\doi{10.1007/978-3-319-41589-5_17}
+\end{publist}
+
+\subhead{Preprints}
+\begin{publist}[resume]
+\item A.~Cosenza, \me. \emph{Small noise limit for entropic variational
+  mean-field games.} Preprint, 2026.\arxiv{2611.27695}
+\item L.~De~Pascale, \me, I.~Pinheiro. \emph{Moment approximations in optimal
+  transport: geometric estimates and a semiclassical limit.} Preprint,
+  2026.\arxiv{2611.24688}
+\item \me, B.~Pass, P.~Pegon, L.~Tocquec. \emph{First-order $\Gamma$-expansion
+  for entropic optimal transport with non-degenerate costs.} Preprint,
+  2026.\hal{hal-05774627}
+\item V.~Ehrlacher, R.~Lelotte, \me. \emph{A land of monotone plenty, bis
+  repetita: from classical to weak optimal transport.} Preprint,
+  2026.\arxiv{2606.19516}
+\item M.~Garatti, \me, S.~Rota-Nodari, L.~Tamanini. \emph{A PDE approach to
+  Benamou--Brenier formula for the Schrödinger problem.} Preprint,
+  2026.\arxiv{2604.26023}
+\item A.~Cancès, \me, D.~Omarov, B.~Pass. \emph{Ordinary differential
+  equations for regularized variational problems involving semi-discrete
+  optimal transport.} Preprint, 2026.\lnk{https://cvgmt.sns.it/paper/7635/}{CVGMT}
+\item A.~Cancès, Q.~Mérigot, \me. \emph{A particle method for a nonlinear
+  multi-marginal optimal transport problem.} Preprint, 2026.\arxiv{2603.25584}
+\item \me, P.~Pegon, L.~Tocquec. \emph{Convergence rates for regularized
+  unbalanced optimal transport: the discrete case.} Preprint,
+  2025.\arxiv{2507.07917}
+\item \me, D.~Omarov, B.~Pass. \emph{Characterizing and computing solutions to
+  regularized semi-discrete optimal transport via an ordinary differential
+  equation.} Preprint, 2025.\arxiv{2504.03030}
+\end{publist}
+
+\subhead{In preparation}
+\begin{innerlist}
+\item J.-B.~Casteras, L.~Monsaingeon, \me. \emph{Gradient flows and the
+  sticky-Schrödinger problem.}
+\item V.~Ehrlacher, R.~Lelotte, \me. \emph{Improvements of the GenCol
+  algorithm for multi-marginal optimal transport.}
+\item \me, B.~Pass. \emph{Regularity results for some multi-marginal optimal
+  transport problems.}
+\end{innerlist}
+
+\section{Supervision}
+\subhead{Ph.D.\ students}
+\begin{yearlist}[7.6em]
+ \item[2025\,--\,present] Mattia Garatti, co-supervised with Simona Rota-Nodari.
+ \item[2024\,--\,present] Élise Bonnet-Weill, co-supervised with Virginie Ehrlacher.
+ \item[2024\,--\,present] Louis Tocquec, co-supervised with Paul Pegon.
+ \item[2022\,--\,2026] Adrien Cancès, co-supervised with Quentin Mérigot.
+   Thesis: \emph{Méthodes particulaires pour le transport optimal
+   multimarginal en grande dimension}, defended on 27 November 2026.
+   Now ATER in Grenoble.
+\end{yearlist}
+\subhead{Post-docs}
+\begin{yearlist}[7.6em]
+ \item[From Jan.\ 2027] Claire Schnoebelen.
+ \item[2025\,--\,present] Alessandro Cosenza.
+\end{yearlist}
+
+\section{Talks and seminars}
+\begin{yearlist}
+\item[2027] Analysis Seminar, UBO, Brest (January, upcoming).
+\item[2026] Analysis Seminar, University of Nantes (November) \sep
+  PDE Seminar, University of Strasbourg (November) \sep
+  GdT Optimization and Control, INSA Rouen (October) \sep
+  Generalized Optimal Transport problems, Fondation des Treilles (September) \sep
+  Analysis Seminar, Nova University, Lisbon (April) \sep
+  SMAI-MODE, Nice (March) \sep
+  Calculus of Variations seminar, Paris (March) \sep
+  Analysis Seminar, Marseille (March) \sep
+  Seminar, ENSTA, Palaiseau (January).
+\item[2025] TSE Seminar, Toulouse (December) \sep
+  \textbf{International Congress of Basic Science, Beijing (July, plenary talk)} \sep
+  Analysis seminar, LMB, Besançon (March) \sep
+  MACS seminar, ICJ, Lyon (February).
+\item[2024] Kantorovich, PDE, Mathematical Physics and Probability seminars,
+  UBC, Vancouver (August) \sep
+  Kantorovich Initiative meeting, UBC, Vancouver (August) \sep
+  International Congress of Basic Science, Beijing (July) \sep
+  4th Italian Meeting on Probability and Mathematical Statistics, Rome (June) \sep
+  EMC2 seminar, Sorbonne Université, Paris (February) \sep
+  Kick-off meeting ANR SOCOT, Paris (January) \sep
+  ANEDP seminar, Université de Nice (January) \sep
+  Numerical methods for optimal transport problems, mean field games and
+  multi-agent dynamics, Universidad Federico Santa María, Valparaíso
+  (January).
+\item[2023] PGMO Days, EDF Lab, Palaiseau (November) \sep
+  Numerical Analysis seminar, Université de Lille (October) \sep
+  Summer school on Optimal Transport, TU Dortmund (September) \sep
+  Computational Optimal Transport, FoCM 2023, Paris (June) \sep
+  Emerging topics in applied optimal transport, ETH Zürich (June) \sep
+  Optimization and control in Burgundy, Université de Bourgogne (May) \sep
+  GFM seminar, University of Lisbon (April) \sep
+  Journée transport optimal, Université d'Évry (February) \sep
+  Interpolations of Measures, Lagrange Center, Paris (January).
+\item[2022] PGMO Days, EDF Lab, Palaiseau (November) \sep
+  SAMM seminar, Université Paris 1 Panthéon-Sorbonne (October) \sep
+  Numerical Analysis and PDE seminar, Orsay (October) \sep
+  Analysis Seminar, Durham (January).
+\item[2021] Lab Seminar, UHA, Mulhouse (December) \sep
+  Schrödinger Problem and Mean-field PDE Systems: Computational and
+  Theoretical Advances, CIRM, Marseille (November) \sep
+  Seminar CalVa, Université de Paris (October) \sep
+  Schrödinger's problem and Optimal Transport, Lisbon (September) \sep
+  Entropic Optimal Transport, BIRS, Banff (June).
+\item[2020] Seminar, School of Applied Mathematics, FGV, Rio de Janeiro (December) \sep
+  Analysis Seminar, TUM, Munich (July).
+\item[2019] FGS'19, Nice (September) \sep
+  People in Optimal Transportation and Applications, Cortona (June) \sep
+  SPO seminar, IHP, Paris (April) \sep
+  Optimal Transport tools in Density Functional Theory, BIRS, Banff (February) \sep
+  MokaMeeting, Inria Paris (January).
+\item[2018] From Stochastic Geometric Mechanics to Mass Transportation
+  problems, University of Lisbon (September) \sep
+  Seminar CalVa, Université Paris-Sud, Orsay (March).
+\item[2017] Session on Mean Field Games, PGMO Days, Paris (November) \sep
+  Mean Field Games, IPAM (UCLA), Los Angeles (August) \sep
+  Seminar of Applied Mathematics, University of Alberta, Edmonton (July) \sep
+  Optimal Transport meets Density Functional Theory, University of Jyväskylä (June) \sep
+  Optimal Transport and PDEs, GSSI, L'Aquila (April).
+\item[2016] Numerical Analysis Seminar, CERMICS, École des Ponts, Paris (November) \sep
+  MAD-Stat Seminar, Toulouse School of Economics (November) \sep
+  Computational Optimal Transportation, CRM, Montréal (July) \sep
+  SMAI-MODE congress, ENSEEIHT, Toulouse (March) \sep
+  Numerical Analysis and PDEs seminar, Université Paris-Sud, Orsay (February) \sep
+  Ceremade Young Researchers seminar, Université Paris-Dauphine (February).
+\item[2015] Workshop Optimal Transport: Aspects Numériques et Applications,
+  IMB, Bordeaux (October) \sep
+  Young Researchers Summer School, Raveau (September) \sep
+  Mini-workshop DFT and optimal transport with Coulomb cost, VU University,
+  Amsterdam (August) \sep
+  SMAI congress, poster ``Optimal transport and density functional theory'',
+  Les Karellis (June) \sep
+  Matinée des doctorants, Université Paris-Dauphine (May) \sep
+  Inria Junior Seminar, Inria Rocquencourt (March).
+\item[2014] Optimal Transport in the Applied Sciences, RICAM (JKU), Linz (December) \sep
+  MokAlien 1st Meeting, McGill University, Montréal (October) \sep
+  Numerical Optimal Transport, Université Paris-Dauphine (September).
+\end{yearlist}
+
+\section{Research visits}
+\begin{yearlist}
+\item[2026] University of Lisbon, 23/03--08/04 (Léonard Monsaingeon) \sep
+  University of Florence, 02/02--06/02 (Luigi De Pascale).
+\item[2025] University of Alberta, Edmonton, 07/06--07/07 and 28/03--13/04
+  (Brendan Pass).
+\item[2024] University of Alberta, Edmonton, 24/08--31/08 (Brendan Pass) \sep
+  University of Lisbon, 03/05--15/05 (Léonard Monsaingeon).
+\item[2023] University of Lisbon, 21/06--30/06 and 16/04--23/04
+  (Léonard Monsaingeon).
+\item[2022] University of Alberta, Edmonton, 01/07--17/07 (Brendan Pass).
+\item[2019] University of Alberta, Edmonton, 24/08--08/09 (Brendan Pass).
+\item[2018] University of Alberta, Edmonton, 05/07--15/07 (Brendan Pass).
+\item[2017] University of Alberta, Edmonton, 09/07--30/07 (Brendan Pass) \sep
+  MFO, Oberwolfach, 22/01--04/02, ``Research in Pairs'' programme with
+  Simone Di Marino and Augusto Gerolin.
+\end{yearlist}
+
+\section{Service and responsibilities}
+\subhead{Administrative responsibilities}
+\begin{innerlist}
+ \item Elected member of the SMAI-MODE board (2021--2027).
+ \item Erasmus co-coordinator, Department of Mathematics, Université Paris-Saclay.
+ \item Member of a maître de conférences hiring committee, LMO.
+ \item Awards committee, Frontiers of Science Awards, scientific computing
+       section (2025 and 2026).
+\end{innerlist}
+\subhead{Ph.D.\ committees}
+\begin{innerlist}
+ \item Rafaël Coyaud (2020), Xavier Bacon (2022).
+\end{innerlist}
+\subhead{Reviewing}
+\begin{innerlist}
+ \item Journals: Journal of Optimization Theory and Applications, SIAM Journal
+   on Mathematical Analysis, Mathematics of Operations Research, Journal of
+   Global Optimization, SIAM Journal on Scientific Computing, ESAIM:
+   Mathematical Modelling and Numerical Analysis, M3AS, JAMS, JFA, etc.
+ \item Funding agencies: DFG (German Research Foundation), Programme Inria
+   Quadrant (PiQ), NSERC.
+\end{innerlist}
+\subhead{Organisation of conferences, workshops and seminars}
+\begin{yearlist}
+\item[2027] Workshop ``Numerical Optimal Transport'', Isaac Newton Institute,
+  Cambridge (March).
+\item[2026] Workshop ``Transport optimal généralisé et applications'',
+  Fondation des Treilles (September), with M.~Laborde and P.~Pegon.
+\item[2025] Session ``New trends in Optimal Transport'', PGMO Days (November).
+\item[2024] Optimal Transport session, PGMO Days (November) \sep
+  \href{https://project.inria.fr/moka10/}{Moka10} (June) \sep
+  Optimal Transport session, CANUM (May).
+\item[2023] Optimal Transport session, PGMO Days (November).
+\item[2021\,--] Working group ``Transport Optimal -- EDP -- Machine Learning'',
+  Orsay, with Quentin Mérigot.
+\item[2019] Journées ANR MAGA, Orsay (November), with Lénaïc Chizat \sep
+  BIRS workshop ``Optimal Transport tools in Density Functional Theory'',
+  Banff (February), with Mathieu Lewin, Paola Gori-Giorgi and Brendan Pass.
+\end{yearlist}
+
+\section{Teaching}
+{\small\color{muted}CM: lectures \sep TD: tutorials \sep TP: computer labs.
+At Université Paris-Saclay (Paris-Sud until 2019--20) unless stated otherwise.}
+\vspace{2pt}
+\begin{yearlist}[4.6em]
+\item[2026--27] Calculus of Variations (M2, CM+TD+TP) \sep
+  Optimization (M2 MSV, CM).
+\item[2025--26] Calculus of Variations (M2, CM+TD+TP) \sep
+  Optimization (M2 MSV, CM).
+\item[2024--25] Optimization (M1 Mathematics \& AI, CM+TD+TP) \sep
+  Introduction to Optimization (M2, CM+TD+TP) \sep
+  Calculus of Variations (M2, CM+TD+TP) \sep
+  Optimization (M2 MSV, CM).
+\item[2023--24] Optimization (M1 Mathematics \& AI, CM+TD+TP) \sep
+  Introduction to Optimization (M2, CM+TD+TP) \sep
+  Introduction to Numerical Analysis for PDEs (M2, CM+TD+TP) \sep
+  Optimization (M2 MSV, CM).
+\item[2022--23] Numerical Analysis for ODEs (L3, CM) \sep
+  Optimization (M1 Mathematics \& AI, CM+TD+TP) \sep
+  Introduction to Optimization (M2, CM+TD+TP).
+\item[2021--22] Numerical Analysis for ODEs (L3, CM) \sep
+  Optimization (L3, TD+TP) \sep
+  Optimization (M1 ENSTA, TD+TP) \sep
+  Optimization (M1 MA, CM+TD+TP) \sep
+  Numerical Analysis for PDEs (M1 MFA, CM+TD+TP) \sep
+  Optimal Transport (M2 Optimization, CM).
+\item[2020--21] Numerical Analysis for ODEs (L3, CM+TD+TP) \sep
+  Optimization (L3, TD+TP) \sep
+  Optimization (M1 ENSTA, TD+TP) \sep
+  Optimization (M1 MA, CM+TD+TP) \sep
+  Numerical Analysis for PDEs (M1 MFA, CM+TD+TP) \sep
+  Optimal Transport (M2 Optimization, CM).
+\item[2019--20] Numerical Analysis for ODEs (L3, TD+TP) \sep
+  Optimization (L3, TD+TP) \sep
+  Optimization (M1 ENSTA, TD+TP) \sep
+  Optimization (M1 MA, CM+TD+TP) \sep
+  Numerical Analysis for PDEs (M1 MFA, TD+TP) \sep
+  Optimal Transport (M2 Optimization).
+\item[2018--19] Numerical Analysis for ODEs (L3, CM+TD+TP) \sep
+  Optimization (L3, TD+TP) \sep
+  Optimization (M1 ENSTA, TD+TP) \sep
+  Optimization (M1 MA, CM+TD+TP) \sep
+  Numerical Analysis (M1 MFA, TD+TP).
+\item[2016--17] Teaching assistant, Université Paris-Dauphine: Calculus II
+  (L1) \sep Calculus III (L2) \sep Numerical Analysis (L2).
+\item[2015--16] Teaching assistant, Université Paris-Dauphine (2nd semester):
+  Numerical Analysis (L2) \sep Numerical Analysis: Optimization (L3).
+\item[2014--15] Teaching assistant, Université Paris-Dauphine (2nd semester):
+  Numerical Analysis (L2) \sep Numerical Analysis: Optimization (L3).
+\end{yearlist}
+
+\section{Skills}
+\begin{yearlist}[7.6em]
+ \item[Programming] Python, Julia, C, C++, \Matlab, Maple, FreeFem++.
+ \item[Languages] Italian (mother tongue), English (fluent), French (fluent).
+\end{yearlist}
+
+\end{document}
